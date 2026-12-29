@@ -1,0 +1,50 @@
+
+NETWORK THREAT DETECTION & THREAT HUNTING
+IOC INVENTORY
+
+1. INTERNAL DNS FORWARDER
+IP: 192.168.88.2
+Role: Local DNS forwarder
+Status: Observed
+Note: Not confirmed as the infected endpoint.
+
+2. EXTERNAL DNS SERVER
+IP: 165.227.88.15
+Role: External DNS destination
+Port: 53
+Status: Suspicious communication observed.
+
+3. SUSPICIOUS DOMAIN
+Domain: dnsc.r-1x.com
+Parent Domain: r-1x.com
+Status: Associated with the documented DNS C2 lab activity.
+
+4. EXAMPLE DNS SUBDOMAIN
+6dde0175375169c68f.dnsc.r-1x.com
+
+5. DNS RECORD TYPE
+TXT
+
+6. EXAMPLE TXT RESPONSE
+302f017537c68f5169
+
+7. OBSERVED NETWORK BEHAVIOUR
+- Repeated DNS TXT queries.
+- Numerous changing subdomain labels.
+- Repeated communication with the external DNS server.
+- TXT responses containing hexadecimal-looking strings.
+
+8. THREAT CLASSIFICATION
+Suspected DNS-based Command and Control.
+MITRE ATT&CK: T1071.004
+
+9. CONFIDENCE AND LIMITATIONS
+The traffic matches the published training-lab
+DNS command-and-control pattern.
+
+The original internal client has not been identified.
+Successful data exfiltration is not independently established.
+
+10. REFERENCE
+Active Countermeasures - DNS Threat Hunting Lab
+https://activecm.github.io/threat-hunting-labs/dns/

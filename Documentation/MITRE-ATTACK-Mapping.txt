@@ -1,0 +1,36 @@
+
+MITRE ATT&CK MAPPING
+Network Threat Detection & Threat Hunting
+
+TECHNIQUE:
+T1071.004 - Application Layer Protocol: DNS
+
+TACTIC:
+Command and Control
+
+OBSERVED BEHAVIOUR:
+- Repeated DNS TXT queries.
+- Changing hexadecimal-looking subdomain labels.
+- Communication between 192.168.88.2 and 165.227.88.15.
+- Suspicious domain: dnsc.r-1x.com.
+
+REASON FOR MAPPING:
+The observed DNS communication patterns warrant investigation
+for possible DNS-based command and control.
+
+CONFIDENCE:
+High confidence that the observed traffic matches
+the DNS-based C2 pattern described in the original
+training exercise.
+
+The actual originating internal endpoint has not
+been identified.
+
+IMPORTANT ASSET CONTEXT:
+192.168.88.2 is the local DNS forwarder.
+The original infected client cannot be identified
+from this network capture alone.
+
+SOURCE:
+Active Countermeasures - DNS Threat Hunting Lab
+https://activecm.github.io/threat-hunting-labs/dns/

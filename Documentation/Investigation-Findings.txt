@@ -1,0 +1,75 @@
+
+NETWORK THREAT DETECTION & THREAT HUNTING
+FINAL TECHNICAL FINDINGS
+
+1. PROJECT INFORMATION
+PCAP: sample-200.pcap
+Tool: Wireshark 4.4.9
+Analysis: DNS traffic and network behaviour
+
+2. IDENTIFIED NETWORK INDICATORS
+DNS Forwarder: 192.168.88.2
+External DNS Server: 165.227.88.15
+Transport: UDP/53
+Suspicious Domain: dnsc.r-1x.com
+Parent Domain: r-1x.com
+Record Type: TXT
+
+3. OBSERVED DNS BEHAVIOUR
+- Repeated DNS TXT queries.
+- Numerous changing hexadecimal-looking subdomains.
+- TXT responses containing hexadecimal-looking strings.
+- Repeated communication with the external DNS server.
+
+Example query:
+6dde0175375169c68f.dnsc.r-1x.com
+
+Example TXT response:
+302f017537c68f5169
+
+4. VERIFIED REFERENCE ANALYSIS
+According to the original Active Countermeasures lab:
+
+Parent domain r-1x.com:
+Unique subdomains: 62,468
+DNS lookups: 109,227
+
+Domain dnsc.r-1x.com:
+Unique subdomains: 62,466
+DNS lookups: 108,911
+
+DNS queries originated from:
+192.168.88.2
+
+Connections involving 165.227.88.15:
+UDP/53: 108,856
+TCP/53: 2
+ICMP: 2
+
+These figures are from the published reference analysis,
+not independent calculations from our Excel workbook.
+
+5. SECURITY ASSESSMENT
+The observed behaviour matches the DNS-based
+command-and-control pattern documented in the
+Active Countermeasures training exercise.
+
+MITRE ATT&CK:
+T1071.004 - DNS
+
+6. IMPORTANT LIMITATIONS
+192.168.88.2 is the local DNS forwarder.
+The original internal client has not been identified.
+DNS server logs would be required to trace the client.
+Successful data exfiltration has not been established.
+
+7. EVIDENCE
+Selected screenshots:
+Screenshots/Final-Evidence/
+
+Original dataset:
+sample-200.pcap
+
+8. REFERENCE
+Active Countermeasures:
+https://activecm.github.io/threat-hunting-labs/dns/
