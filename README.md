@@ -115,3 +115,9 @@ Selected Wireshark screenshots supporting the investigation:
 ## Final Investigation Report
 
 [View DNS C2 Investigation Report (PDF)](DNS%20C2%20Investigation%20Report.pdf)
+
+## Supporting Analysis Workbook
+
+[Download DNS TXT Analysis Workbook](Investigation-Evidence/DNS_TXT_Analysis.xlsx)
+
+This workbook contains supporting analysis of DNS TXT query data from the training PCAP. The results are exploratory and are not presented as independently verified detection statistics.
