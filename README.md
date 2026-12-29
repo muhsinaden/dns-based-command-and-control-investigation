@@ -93,3 +93,17 @@ https://activecm.github.io/threat-hunting-labs/dns/
 Investigation and technical report completed.
 
 This project was conducted for cybersecurity learning and portfolio demonstration using a training PCAP dataset.
+## Investigation Evidence
+
+Selected Wireshark screenshots supporting the investigation:
+
+1. [Repeated DNS TXT Queries](Screenshots/04-Repeated-DNS-TXT-Queries.png)
+2. [DNS TXT Query Overview](Screenshots/05-DNS-TXT-Query-Overview.png)
+3. [DNS TXT Response Analysis](Screenshots/13-DNS-TXT-Response-Analysis.png)
+4. [DNS Endpoint Analysis](Screenshots/DNS_Endpoint_Analysis.png)
+5. [TCP Reset and BIG-IP Observation](Screenshots/16-TCP-Reset-Cause-BIG-IP.png)
+6. [TCP Reset Packet Details](Screenshots/17-TCP-Reset-Packet-Details.png)
+
+## Final Investigation Report
+
+[View DNS C2 Investigation Report (PDF)](DNS%20C2%20Investigation%20Report.pdf)
