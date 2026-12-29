@@ -93,6 +93,14 @@ https://activecm.github.io/threat-hunting-labs/dns/
 Investigation and technical report completed.
 
 This project was conducted for cybersecurity learning and portfolio demonstration using a training PCAP dataset.
+
+## Investigation Documentation
+
+Detailed supporting documents for this investigation:
+
+1. [Investigation Findings](Documentation/Investigation-Findings.txt)
+2. [IOC Inventory](Documentation/IOC-Inventory.txt)
+3. [MITRE ATT&CK Mapping](Documentation/MITRE-ATTACK-Mapping.txt)
 ## Investigation Evidence
 
 Selected Wireshark screenshots supporting the investigation:
